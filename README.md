@@ -14,6 +14,9 @@ A role-based online quiz management system built with **Java 17**. The project c
 - [Web Portal Walkthrough](#web-portal-walkthrough)
 - [Dashboard and Analytics](#dashboard-and-analytics)
 - [Servlet and Session Monitoring](#servlet-and-session-monitoring)
+- [Project Concepts & Evaluation Rubric](#project-concepts--evaluation-rubric)
+  - [Review 1 — Pre-Midterm](#review-1--pre-midterm)
+  - [Review 2 — Final Submission](#review-2--final-submission)
 - [Technology Stack](#technology-stack)
 - [Project Structure](#project-structure)
 - [Requirements and Setup](#requirements-and-setup)
@@ -232,6 +235,40 @@ The web application demonstrates the Java Servlet lifecycle and HTTP session man
 The login screen's logged-out notice explicitly confirms that the session has been invalidated.
 
 ---
+
+## Project Concepts & Evaluation Rubric
+
+This section maps the requirements shown in the **Java GUI Based Projects Marking Rubric 1** to the project's implementation. It is organised using the same Review 1 and Review 2 categories as the marking sheet.
+
+### Review 1 — Pre-Midterm
+
+| Rubric requirement | Marks | Implementation in this project |
+|---|---:|---|
+| **OOP: Polymorphism, Inheritance, Exception Handling, Interfaces** | 10 | `User.java` defines the common user type, with `Admin`, `QuizCreator`, and `Participant` role classes extending it and overriding role/permission methods. Application code uses a `User` reference to work with role-specific behaviour. `QuizNotFoundException` is a custom checked exception. `Repository<T>` and `DatabaseOperations<T>` define generic interfaces implemented/used by the data-access layer. |
+| **Collections & Generics** | 6 | The project uses `List<Question>` to preserve quiz question order, `HashSet<String>` to validate unique answer options, `Map` structures for answer and lookup data, and generic repository/data-operation types such as `DataRepository<T>` and `DatabaseOperations<T>`. |
+| **Multithreading & Synchronization** | 4 | `QuizWindow` runs a countdown thread; `QuizSession` synchronizes access to in-progress quiz state; `QuizMaintenanceService` runs as a background task for expired web attempts. Synchronization and database locking protect the race between automatic expiry and manual submission. Swing UI updates are dispatched with `SwingUtilities.invokeLater`. |
+| **Model classes and database operations** | 7 | Model classes such as `User`, `Quiz`, `Question`, and `Attempt` represent application data. `UserDAO`, `QuizDAO`, and `ResultDAO` handle persistence, while `Database` and `DatabaseConnection` initialise the schema and create JDBC connections. |
+| **Database Connectivity (JDBC), CRUD and PreparedStatement** | 3 | `DatabaseConnection` obtains JDBC connections through `DriverManager`. The DAO classes use `PreparedStatement` and `ResultSet` for database operations. User and quiz operations include create, read, update, and delete actions, subject to application rules that protect records with existing attempts. |
+| **Transaction Management** | 3 | Multi-step operations use JDBC transactions with `setAutoCommit(false)`, `commit()`, and `rollback()`. For example, saving a quiz and its questions, or saving an attempt and its answers, is treated as an atomic operation so partial data is not left behind after a failure. |
+
+### Review 2 — Final Submission
+
+| Rubric requirement | Marks | Implementation in this project |
+|---|---:|---|
+| **Servlet Implementation: lifecycle, form handling and session management** | 10 | `BaseServlet.java` extends `HttpServlet` and handles lifecycle methods including `init()`, request processing through `service()`, and `destroy()`. `AuthServlet` handles login, registration and logout forms. `QuizServlet` handles quiz creation, editing, inspection and review-decision forms. `HttpSession` stores signed-in user/session state; logout invalidates the session. The deployment descriptor is `webapp/WEB-INF/web.xml`. |
+| **Code Quality & Execution** | 5 | The project separates models, DAOs, Swing UI and Servlet controllers into distinct classes/packages. It uses meaningful class responsibilities, Javadoc comments, try-with-resources for JDBC resources, HTML escaping, and CSRF-token validation for POST forms. Automated checks are provided by `ProjectTest.java` and `Review2ServletTest.java`; the project documentation records 69 Review 1 checks and 23 Review 2 checks. |
+| **Innovation / Extra Effort** | 2 | Additional features include the quizzes-by-category dashboard chart, ranked leaderboard and per-quiz pass-rate analytics, CSV results export, a Servlet lifecycle/session monitor, and quiz search/category filtering. These extend the core create–review–attempt workflow. |
+
+### Where to demonstrate each requirement
+
+- **OOP and interfaces:** open `User.java`, `DatabaseOperations.java`, and `QuizDAO.java`; compare the role-specific permissions and show a caller using a shared interface/reference.
+- **Collections and Generics:** show the ordered question list, answer-option uniqueness validation, and generic repository types.
+- **Multithreading:** run a timed quiz and explain the countdown and background expiry path; the test suite also checks the expiry/manual-submission race.
+- **JDBC and transactions:** show a DAO method and the transaction boundary around a multi-record save.
+- **Servlet lifecycle and sessions:** start the portal, open the Servlet Lifecycle Monitor, sign in, and then log out to demonstrate session invalidation.
+- **Innovation:** show the category chart, leaderboard, CSV export, and lifecycle monitor in the running portal.
+
+For the detailed source-file mapping and demonstration steps, see [REVIEW1.md](REVIEW1.md) and [REVIEW2.md](REVIEW2.md). The descriptions above map the rubric to documented project implementation; the evaluator's score remains their assessment.
 
 ## Technology Stack
 
