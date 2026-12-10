@@ -57,6 +57,8 @@ The Administrator has platform-level access and can:
 
 The dashboard identifies the signed-in account and displays the role permissions associated with the Administrator role.
 
+![Administrator dashboard](docs/screenshots/readme/admin-home.png)
+
 ### 2. Creator
 
 The Creator is responsible for preparing quiz content. The Creator can:
@@ -72,6 +74,8 @@ The Creator is responsible for preparing quiz content. The Creator can:
 
 A Creator's draft is not the same as an approved quiz: it must pass the review process before it is made available to participants.
 
+![Creator dashboard](docs/screenshots/readme/creator-home.png)
+
 ### 3. Participant
 
 The Participant uses the platform to:
@@ -83,6 +87,8 @@ The Participant uses the platform to:
 - View leaderboard standings.
 
 The platform records quiz attempts so that results and rankings can be presented.
+
+![Participant dashboard](docs/screenshots/readme/participant-home.png)
 
 ---
 
@@ -104,19 +110,27 @@ From the **Quizzes** page, the Creator selects **Create New Quiz**. The form acc
 
 The form indicates that at least one multiple-choice question is required and that the options must be unique.
 
+![Creator quiz list with Create New Quiz](docs/screenshots/readme/creator-quizzes.png)
+
 ### Step 2 — Quiz is saved as a draft
 
 After creation, the quiz appears in the Creator's quiz list with the **Draft** status. The Creator can inspect or edit it before sending it for review.
 
+![Quiz saved as draft](docs/screenshots/readme/draft-saved.png)
+
 ### Step 3 — Creator submits the quiz for review
 
 The Creator selects **Submit for Review**. This sends the quiz into the administrative review process. It is now awaiting an Administrator's decision rather than being treated as an approved quiz.
+
+![Draft with Submit for Review button](docs/screenshots/readme/submit-review.png)
 
 ### Step 4 — Administrator inspects the submission
 
 The Administrator opens the submitted quiz using the **Inspect** action. The inspection page displays the quiz category, duration, current status, and its questions.
 
 For each question, the Administrator can examine the question text, all four options, the marked correct answer, and any explanation supplied by the Creator.
+
+![Administrator inspecting a submitted quiz](docs/screenshots/readme/admin-inspect.png)
 
 ### Step 5 — Administrator approves or rejects it
 
@@ -130,6 +144,8 @@ This review step gives the platform a moderation process: Creators prepare conte
 ### Step 6 — Approved quiz becomes available
 
 Approved quizzes are listed with an **Approved** status. Participants can browse the approved quiz catalogue and attempt quizzes that are available to them.
+
+![Approved quizzes as seen by a participant](docs/screenshots/readme/approved-quizzes.png)
 
 ### Step 7 — Attempts feed results and analytics
 
@@ -146,6 +162,8 @@ The following pages and controls are visible in the submitted application screen
 The sign-in page asks the user for a registered email address and password. It explains that signing in starts a Servlet `HttpSession`. A separate **Create Account** action is available from the sign-in screen.
 
 The interface also displays a logged-out notice when a user has signed out and the associated session has been invalidated.
+
+![Sign-in page after logout](docs/screenshots/readme/sign-in.png)
 
 ### Administrator dashboard
 
@@ -173,9 +191,13 @@ The **Quizzes** page provides:
 
 The status shown in the list helps distinguish a draft from a quiz that has been approved. The available actions depend on the signed-in user's role and permissions.
 
+![Quiz management as Administrator](docs/screenshots/readme/catalogue.png)
+
 ### Create New Quiz page
 
 The quiz creation form groups the quiz metadata and question content in one place. Each question contains a text field, four option fields, a correct-answer selector, and an explanation field. The configured duration is expressed in seconds.
+
+![Create New Quiz form](docs/screenshots/readme/create-quiz.png)
 
 ### Inspect Quiz page
 
@@ -186,6 +208,8 @@ The inspection page is used by the Administrator during moderation. It shows the
 The **Users** page allows the Administrator to add a user by entering a name, email, password, and role. The registered-accounts table displays each account's ID, name, email, and current role.
 
 The Administrator can change an account's role using the role selector and **Save Role** action. The page also provides a Delete action for accounts where deletion is permitted. The Administrator account is shown as a protected account in the displayed list.
+
+![User management page](docs/screenshots/readme/users.png)
 
 ### Leaderboard and quiz analytics
 
@@ -201,9 +225,13 @@ The **Leaderboard & Quiz Analytics** page ranks participant performances. The pa
 
 The displayed ranking uses score and completion performance, and the page description also identifies per-quiz pass-rate analytics.
 
+![Leaderboard and analytics](docs/screenshots/readme/leaderboard.png)
+
 ### Results
 
 The Results area provides access to quiz attempt information. The project documentation and role permissions describe result access for Administrators, and result access for Creators is limited to their own quizzes. Participants can view their own attempt reports.
+
+![Participant results](docs/screenshots/readme/results.png)
 
 ---
 
@@ -235,6 +263,8 @@ The web application demonstrates the Java Servlet lifecycle and HTTP session man
 - **Servlet Lifecycle Monitor:** the portal provides a dedicated monitoring page for inspecting Servlet lifecycle and session details.
 
 The login screen's logged-out notice explicitly confirms that the session has been invalidated.
+
+![Role permissions and HttpSession panel](docs/screenshots/readme/session-info.png)
 
 ---
 
@@ -414,4 +444,4 @@ The Administrator account is used to demonstrate quiz moderation, user managemen
 
 ---
 
-*This README describes the functionality evidenced by the current project documentation and the supplied application screenshots. The screenshots should be added to the repository and embedded in the relevant walkthrough sections if a visual, image-by-image guide is required.*
+*This README describes the functionality evidenced by the current project documentation and the supplied application screenshots.*
